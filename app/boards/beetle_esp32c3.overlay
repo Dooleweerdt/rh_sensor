@@ -17,7 +17,7 @@
 
 	example_sensor: example-sensor {
 		compatible = "zephyr,example-sensor";
-		input-gpios = <&gpio0 7 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		input-gpios = <&gpio0 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
 	};
 
     /* Define the 1-Wire bus at the root level */
@@ -54,6 +54,15 @@
 // Disable SPI2 - as it uses P4 as the SCLK output, so the w1 interface doesn't work.
 &spi2 {
     status = "disabled";
+};
+
+&spim2_default {
+    group1 {
+        /* Replace with the exact ESP32_PINMUX macro syntax from beetle_esp32c3-pinctrl.dtsi */
+        /* pinmux = <ESP32_PINMUX(GPIO_NUM_7, SPIM2_SCLK, MUX_NONE)>;*/
+		pinmux = <SPIM2_SCLK_GPIO7>,
+				 <SPIM2_MISO_GPIO5>;
+    };
 };
 
 &usb_serial {
