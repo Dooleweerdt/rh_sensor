@@ -26,12 +26,12 @@ const struct device *get_sht3x_device(void) {
 
 const struct device *get_ds18b20_device(void) {
     const struct device *dev = DEVICE_DT_GET_ONE(maxim_ds18b20);
-    if (dev && device_is_ready(dev)) {
-        struct sensor_value value;
-        if (sensor_channel_get(dev, SENSOR_CHAN_AMBIENT_TEMP, &value)) {
-            return dev;
-        }
-    }
+    if (dev) {
+        const struct ds18b20_config *cfg = dev->config;
+        /* Print the actual address stored in the driver's config structure */
+        printk("DS18B20 config type: 0x%02X\n", cfg->chip);
+     }
+    if (dev && device_is_ready(dev)) return dev;    
     LOG_ERR("DS18B20 sensor is not ready");
     return NULL;
 }

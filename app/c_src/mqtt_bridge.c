@@ -162,5 +162,11 @@ int32_t mqtt_bridge_send_data(const uint8_t * subtopic, size_t st_len, const uin
 
     ret = mqtt_input(&client_ctx);
 
+    if (ret != 0) {
+        LOG_ERR("mqtt_bridge_send_data: keep_alive input error %d", ret); 
+        is_connected = false;
+        return ret;
+    }
+
     return ret;
 }

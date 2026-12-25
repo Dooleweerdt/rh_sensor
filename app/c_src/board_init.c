@@ -10,6 +10,7 @@
 #include <zephyr/linker/linker-defs.h>
 
 #include <zephyr/app_version.h>
+#include <app/zbus_bridge.h>
 
 LOG_MODULE_REGISTER(board_init, CONFIG_APP_LOG_LEVEL);
 
@@ -69,6 +70,8 @@ int board_init(void)
     cfb_framebuffer_finalize(display_dev);
     #endif // CONFIG_LVGL
     #endif // CONFIG_DISPLAY
+
+    zbus_bridge_init();
 
     return 0;
 }

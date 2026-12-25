@@ -29,7 +29,10 @@ pub fn broadcast_data(msg: *const SensorMsg) {
     // SAFETY:
     // Calls unsafe c-functions in zbus_bridge.c
     unsafe {
-        zbus_bridge_publish_rht(msg);
+        let rc = zbus_bridge_publish_rht(msg);
+        if rc != 0 {
+            info!("Error: Failed to publish on zbus: {}\r\n", rc);
+        }
     }
 }
 
